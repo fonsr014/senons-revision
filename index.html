@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper 2 Power Revision | AQA GCSE Computer Science</title>
+<style>
+:root{--ink:#172554;--muted:#64748b;--panel:#fff;--bg:#f4f7ff;--purple:#7657e8;--pink:#ff6fae;--blue:#35a7ff;--teal:#19b99a;--yellow:#ffd166;--line:#e5eaf5}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,ui-rounded,system-ui,-apple-system,Segoe UI,sans-serif;background:radial-gradient(circle at 8% 0%,#e8ddff 0,transparent 30%),radial-gradient(circle at 95% 15%,#d8f5ff 0,transparent 26%),var(--bg);color:var(--ink)}
+header{padding:28px max(20px,calc((100% - 1180px)/2));background:linear-gradient(115deg,#6246d8,#8b5cf6 55%,#ec70b6);color:white}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.logo{font-weight:900;letter-spacing:.4px;font-size:14px;background:#ffffff24;padding:9px 13px;border-radius:999px}.hero{max-width:1180px;margin:25px auto 5px}.hero h1{font-size:clamp(32px,5vw,52px);line-height:1.04;margin:0 0 12px}.hero p{max-width:720px;color:#f3edff;font-size:16px;margin:0}.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.stat{background:#ffffff20;border:1px solid #ffffff30;padding:10px 14px;border-radius:14px;font-weight:750}
+main{max-width:1180px;margin:28px auto;padding:0 18px 60px}.notice{background:#fff7db;border:1px solid #ffe39b;color:#765314;padding:13px 16px;border-radius:14px;margin-bottom:20px;font-size:14px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:26px 0 14px}.section-head h2{margin:0;font-size:24px}.section-head p{margin:4px 0 0;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:14px}.quiz-card{background:var(--panel);border:1px solid var(--line);border-radius:19px;padding:17px;box-shadow:0 8px 25px #273b7610;transition:.18s;cursor:pointer;position:relative;overflow:hidden}.quiz-card:hover{transform:translateY(-3px);box-shadow:0 14px 30px #273b7620}.quiz-card:before{content:"";height:5px;position:absolute;left:0;right:0;top:0;background:var(--accent)}.emoji{font-size:26px}.quiz-card h3{margin:10px 0 5px;font-size:17px}.quiz-card p{margin:0;color:var(--muted);font-size:13px;min-height:36px}.card-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-size:12px;font-weight:800;color:var(--muted)}.pill{background:#f0edff;color:#6548ce;padding:6px 9px;border-radius:999px}
+button{border:0;border-radius:12px;padding:11px 15px;font-weight:800;cursor:pointer;font:inherit;transition:.15s}button:hover{filter:brightness(.97);transform:translateY(-1px)}button:disabled{opacity:.45;cursor:not-allowed;transform:none}.primary{background:linear-gradient(110deg,#684de0,#a05de5);color:white}.secondary{background:#eef2ff;color:#4338a8}.soft{background:#f1f5f9;color:#334155}.good{background:#dcfce7;color:#166534}.warn{background:#fff1d6;color:#925b00}.danger{background:#ffe4ec;color:#a51d4b}
+#quizView{display:none}.quiz-shell{background:#fff;border:1px solid var(--line);border-radius:22px;padding:clamp(17px,3vw,30px);box-shadow:0 12px 35px #273b7612}.quiz-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.back{color:#5b49c9;background:#f1edff}.progress-wrap{height:10px;background:#edf0f8;border-radius:99px;overflow:hidden;margin:18px 0}.progress{height:100%;width:0;background:linear-gradient(90deg,#26c6a6,#4ba6ff,#9b68ed);transition:.25s}.meta{color:var(--muted);font-size:13px;font-weight:750}.question{font-size:clamp(21px,3vw,29px);line-height:1.25;margin:22px 0 17px}.answer-area{display:grid;gap:10px}.option{border:2px solid #e6eaf3;background:#fff;text-align:left;padding:14px 16px;border-radius:13px;color:#243253;font-weight:650}.option.selected{border-color:#7958e8;background:#f4f0ff}.option.correct{border-color:#22b879;background:#e9fff5}.option.incorrect{border-color:#f06b89;background:#fff0f3}.answer-input{width:100%;padding:15px;border:2px solid #dfe5f1;border-radius:13px;font:inherit;font-size:16px;outline:none}.answer-input:focus{border-color:#8062e8}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}.feedback{margin-top:16px;padding:15px;border-radius:14px;display:none;line-height:1.5}.feedback.show{display:block}.feedback.right{background:#e9fff5;color:#126341;border:1px solid #b8f0d5}.feedback.wrong{background:#fff0f3;color:#9f2447;border:1px solid #ffd0dc}.helper{margin-top:12px;background:#f3f5ff;border:1px solid #e0e5ff;border-radius:13px;padding:13px;color:#3f4b78;display:none;line-height:1.5}.helper.show{display:block}.helper strong{color:#4f3bb2}.quiz-footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:20px}.small{font-size:12px;color:var(--muted)}
+#results{display:none}.result-box{background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px;text-align:center;box-shadow:0 12px 35px #273b7612}.score{font-size:54px;font-weight:950;color:#6c50db}.review{margin-top:20px;text-align:left}.review-item{padding:13px;border-bottom:1px solid var(--line)}.review-item:last-child{border:0}.tag{font-size:11px;font-weight:900;padding:4px 8px;border-radius:99px}.tag.yes{background:#dcfce7;color:#166534}.tag.no{background:#ffe4ec;color:#a51d4b}
+footer{text-align:center;color:#8490a8;font-size:12px;padding:20px}
+@media(max-width:600px){header{padding:22px 18px}.hero{margin-top:22px}.stats{gap:7px}.stat{font-size:12px;padding:8px 10px}.quiz-shell{padding:16px}}
+</style></head>
+<body>
+<header><div class="topline"><div class="logo">⚡ PAPER 2 POWER REVISION</div><div style="font-weight:750;font-size:13px">AQA GCSE • Computer Science • 8525</div></div>
+<div class="hero"><h1>Train smart.<br>Think like a computer scientist.</h1><p>15 focused quizzes, 300 questions, instant marking, hints and explanations. Build confidence across AQA Paper 2.</p><div class="stats"><div class="stat">📚 15 quizzes</div><div class="stat">🧠 300 questions</div><div class="stat">💡 Hints + help</div><div class="stat">🏆 Track your score</div></div></div></header>
+<main>
+<div class="notice"><strong>Quick syllabus note:</strong> SQL/database-query practice is included as an extra skills quiz because SQL is not a main assessed topic in AQA GCSE Computer Science 8525 Paper 2. Use it to stretch your skills alongside the Paper 2 content.</div>
+<section id="homeView"><div class="section-head"><div><h2>Choose your quiz</h2><p>Each quiz has 20 questions. Complete them in any order.</p></div><button class="secondary" onclick="startAll()">▶ Start all 300</button></div><div class="grid" id="quizGrid"></div></section>
+<section id="quizView"><div class="quiz-shell"><div class="quiz-top"><button class="back" onclick="goHome()">← All quizzes</button><div class="meta" id="quizName"></div><div class="meta" id="scoreLive">Score: 0</div></div><div class="progress-wrap"><div class="progress" id="progress"></div></div><div class="quiz-top"><span class="meta" id="qCount"></span><span class="meta" id="qType"></span></div><div class="question" id="questionText"></div><div class="answer-area" id="answerArea"></div><div class="feedback" id="feedback"></div><div class="helper" id="helper"></div><div class="actions"><button class="secondary" id="hintBtn" onclick="showHint()">💡 Hint</button><button class="secondary" id="helpBtn" onclick="showHelp()">📖 Help me understand</button><button class="warn" onclick="dontKnow()">I don't know</button><button class="soft" onclick="skipQuestion()">Skip →</button></div><div class="quiz-footer"><span class="small">Tip: explain your thinking, not just the keyword.</span><button class="primary" id="checkBtn" onclick="checkAnswer()">Check answer</button><button class="primary" id="nextBtn" onclick="nextQuestion()" style="display:none">Next question →</button></div></div></section>
+<section id="results"><div class="result-box"><div style="font-size:38px">🎉</div><h2 id="resultTitle">Quiz complete!</h2><div class="score" id="finalScore">0/20</div><p id="resultText"></p><button class="primary" onclick="retryQuiz()">Try again</button> <button class="secondary" onclick="goHome()">Choose another quiz</button><div class="review" id="review"></div></div></section>
+</main><footer>Made for revision • AQA GCSE Computer Science 8525 • Practise, review, repeat</footer>
+<script>
+const raw = [
+["Computational thinking","🧩","Decomposition, abstraction, pattern recognition and algorithms","#8b5cf6",[
+["What is decomposition?","Breaking a complex problem into smaller, manageable sub-problems.","Decomposition means splitting a large problem into smaller parts.","Think about dividing a big task into smaller jobs.","mc",["Breaking a problem into smaller parts","Removing unnecessary details","Finding similarities","Writing code"],0],
+["What is abstraction?","Removing unnecessary detail to focus on the important features.","A simplified representation keeps only relevant information.","A map does not show every blade of grass.","mc",["Removing irrelevant detail","Splitting a problem","Repeating instructions","Testing a program"],0],
+["What is pattern recognition?","Identifying similarities or trends between problems.","Look for repeated features that may share a solution.","Spot what is common across examples.","mc",["Finding similarities","Deleting data","Converting binary","Sorting values"],0],
+["Give one benefit of decomposition.","It makes a complex problem easier to understand, solve, test or maintain.","Smaller sub-problems are easier to work on.","Mention reduced complexity or easier testing.","text"],
+["A program processes 1,000 exam results. Name two sub-problems it could be divided into.","Input results; validate data; calculate grades; produce reports; sort results.","Separate the task into smaller stages.","Think input, processing and output.","text"],
+["Why is abstraction useful when designing a model of a school?","It removes irrelevant details and keeps important information such as pupils, classes and teachers.","A model should not include every real-world detail.","What information is actually needed for the purpose?","text"],
+["What is an algorithm?","A finite sequence of clear instructions used to solve a problem.","It is a step-by-step solution, not necessarily code.","Think precise instructions.","text"],
+["What does it mean for an algorithm to be finite?","It must eventually stop after a limited number of steps.","An algorithm cannot continue forever.","It has an end.","text"],
+["State one reason an algorithm should be unambiguous.","Each instruction must have one clear meaning so it can be followed consistently.","Could two people interpret the instruction differently?","Clear instructions avoid different interpretations.","text"],
+["A cinema booking system has repeated tasks for every seat. Which computational thinking skill helps identify this?","Pattern recognition.","Look for repeated features.","Which skill spots similarities?","text"],
+["Which computational thinking skill would help split an online shop into basket, payment and delivery tasks?","Decomposition.","The system is divided into components.","Which skill breaks a whole into parts?","text"],
+["A weather model ignores the colour of people's shoes. Which skill is being used?","Abstraction.","The detail is irrelevant to the model.","It removes irrelevant information.","text"],
+["Explain how decomposition can make testing easier.","Each smaller component can be tested separately, making errors easier to locate.","Consider testing one part at a time.","Smaller sections isolate faults.","text"],
+["What is a sub-problem?","A smaller part of the overall problem that can be solved separately.","It contributes to the larger solution.","A piece of the main problem.","text"],
+["Why might an algorithm be written before code?","It plans the solution independently of a programming language and helps identify logic errors early.","Plan the steps before implementation.","Think design before coding.","text"],
+["What is meant by a problem being solvable?","A method or algorithm exists that can produce a solution for the required inputs.","It can be solved using a defined process.","An algorithm can be devised.","text"],
+["Give an example of abstraction in a route-planning app.","Represent roads and junctions while ignoring irrelevant details such as nearby building colours.","Keep only details needed to calculate a route.","What does the app need to know?","text"],
+["Why is pattern recognition useful when creating algorithms?","A solution to a repeated pattern may be reused, saving design and development time.","Similar problems may use similar methods.","Reuse a known approach.","text"],
+["What is the difference between decomposition and abstraction?","Decomposition splits a problem into smaller parts; abstraction removes irrelevant detail.","One divides; the other simplifies.","Split versus simplify.","text"],
+["Describe how all four computational thinking skills could help design a school timetable system.","Decompose into tasks; abstract to relevant data; recognise repeated lesson/teacher constraints; design an algorithm to allocate lessons.","Use each skill in a sentence.","Break it up, simplify, spot repeats, plan steps.","text"]
+]],
+["Algorithms & pseudocode","📝","Sequence, selection, iteration, variables and trace tables","#ff70a6",[
+["What is sequence in an algorithm?","Instructions are carried out in the order they appear.","Order matters.","First, next, then.","mc",["Instructions run in order","A condition chooses a path","Instructions repeat","Data is sorted"],0],
+["What is selection?","Choosing which instructions to execute based on a condition.","An IF statement is a common example.","Think IF / ELSE.","mc",["Making a decision","Repeating code","Running in order","Storing a file"],0],
+["What is iteration?","Repeating a set of instructions, usually while or for a condition is met.","Loops repeat instructions.","Think FOR or WHILE.","mc",["Repeating instructions","Choosing a branch","Declaring a variable","Comparing strings"],0],
+["What is the purpose of a variable?","To store a value that can be used and changed while a program runs.","It is a named storage location.","A named place for data.","text"],
+["What is the output of x = 4; x = x + 3; print(x)?","7","The second line adds 3 to the existing value.","Update 4 by adding 3.","text"],
+["What is the difference between a FOR loop and a WHILE loop?","A FOR loop is commonly used when the number of repetitions is known; a WHILE loop repeats while a condition is true.","One often counts; the other tests a condition.","Known count versus condition-controlled.","text"],
+["What does a Boolean variable store?","A True or False value.","It represents a logical state.","Two possible values.","text"],
+["What is the output? total = 0; FOR n = 1 TO 3: total = total + n; PRINT total","6","Add 1, then 2, then 3.","1 + 2 + 3.","text"],
+["In pseudocode, what does == usually mean?","It tests whether two values are equal.","It is a comparison, not an assignment.","Compare values.","text"],
+["What is an accumulator?","A variable that stores a running total as values are processed.","It accumulates values over time.","Often used for a sum.","text"],
+["What is a counter?","A variable used to count how many times something happens.","It is often increased by 1.","Count occurrences.","text"],
+["What is the output? x = 10; IF x > 5 THEN PRINT \"Yes\" ELSE PRINT \"No\"","Yes","10 is greater than 5.","Evaluate the condition.","text"],
+["What is a nested IF statement?","An IF statement placed inside another IF statement.","A decision inside a decision.","One selection structure inside another.","text"],
+["What is a nested loop?","A loop placed inside another loop.","The inner loop runs during each outer-loop iteration.","Loop inside loop.","text"],
+["Why can an infinite loop be a problem?","It may never terminate, wasting processing time and preventing the program from completing.","Check whether the loop condition can become false.","Could it get stuck repeating?","text"],
+["What is a trace table used for?","To record variable values and outputs step by step while tracing an algorithm.","Track how values change.","Follow each line and record values.","text"],
+["What is the output? a = 2; b = 5; a = b; b = 9; PRINT a","5","a is assigned the current value of b.","Assignment copies the value.","text"],
+["What is validation?","Checking that input data is sensible and follows specified rules.","It checks acceptability, not necessarily truth.","Does it meet the rules?","text"],
+["What is verification?","Checking that data has been copied or entered accurately.","It checks accuracy against the original.","Was it copied correctly?","text"],
+["Write pseudocode to output numbers 1 to 5.","FOR n = 1 TO 5\\n    OUTPUT n\\nENDFOR","Use a counter-controlled loop.","A FOR loop can count from 1 to 5.","text"]
+]],
+["Searching algorithms","🔎","Linear search and binary search","#34a5ff",[
+["How does linear search work?","It checks each item in turn until the target is found or the list ends.","It does not require sorted data.","Start at the first item and check one by one.","mc",["Checks items one by one","Repeatedly halves a sorted list","Swaps adjacent values","Merges sublists"],0],
+["What condition is needed for binary search?","The data must be sorted.","Binary search decides which half to discard.","Order is essential.","mc",["Data is sorted","Data contains only numbers","List has an even length","There are no duplicates"],0],
+["Which search is usually more efficient on a large sorted list?","Binary search.","It halves the remaining search area each step.","Think about halving the list.","mc",["Binary search","Linear search","Both always identical","Neither can search lists"],0],
+["How many items might linear search inspect in the worst case for 20 items?","20","The target could be last or absent.","Worst case checks every item.","text"],
+["What happens at each step of binary search?","The middle item is compared with the target and one half of the remaining list is discarded.","Compare to the middle, then choose a half.","Keep only the half that could contain the target.","text"],
+["Why is binary search unsuitable for an unsorted list?","The algorithm cannot reliably decide which half contains the target.","The direction decision depends on ordering.","Without order, halves tell you nothing.","text"],
+["A sorted list is [2, 5, 8, 11, 14, 17, 20]. What is the middle value?","11","There are seven values.","Choose the fourth item.","text"],
+["In binary search, middle value is 12 and target is 7. Which half should be searched in ascending order?","The lower/left half.","7 is less than 12.","Choose values below 12.","text"],
+["Give one advantage of linear search.","It works on unsorted data and is simple to implement.","No sorting is required first.","It can search any order.","text"],
+["Give one disadvantage of linear search.","It may need to inspect every item, so it can be slow for large lists.","Consider the worst case.","It checks sequentially.","text"],
+["What is the worst-case time complexity of linear search?","O(n)","The number of checks grows in proportion to the number of items.","Could inspect all n items.","text"],
+["What is the time complexity of binary search?","O(log n)","The search space halves each iteration.","Halving gives logarithmic growth.","text"],
+["If binary search finds the target at the middle, how many further comparisons are needed?","0","The target has already been found.","Stop immediately.","text"],
+["A list has 100 sorted items. Why is binary search likely to need far fewer checks than linear search?","It halves the remaining search area each comparison rather than checking every item sequentially.","Compare repeated halving with one-by-one checking.","After each step only half remains.","text"],
+["What should linear search return if the target is not found?","A not-found value or result, such as -1 or False.","The algorithm needs to indicate absence.","Use a clear failure result.","text"],
+["What is meant by the worst case of an algorithm?","The situation in which it takes the greatest time or number of operations for the given input size.","It is the least favourable input.","Maximum work required.","text"],
+["Which search is preferable for a tiny unsorted list?","Linear search is usually preferable because it is simple and does not need sorting.","Sorting first may cost more than searching.","Small and unsorted favours simple sequential search.","text"],
+["Why might a list be sorted before binary searching?","Binary search requires sorted data to choose the correct half after each comparison.","Ordering makes the comparison useful.","It needs ascending or descending order.","text"],
+["If the target is greater than the middle item in an ascending list, what happens?","Search the upper/right half.","Larger values are to the right.","Discard the lower half.","text"],
+["Explain one trade-off between linear and binary search.","Linear search works on unsorted data but may check all items; binary search is faster on large lists but requires sorted data.","Mention a benefit and limitation of each.","One needs order; the other does not.","text"]
+]],
+["Sorting algorithms","🔀","Bubble sort, merge sort and efficiency","#19b99a",[
+["What does a sorting algorithm do?","It arranges data into a particular order, such as ascending or descending.","It changes the order of items.","Arrange values.","mc",["Arranges data into order","Finds one item","Encrypts data","Checks input validity"],0],
+["How does bubble sort work?","It repeatedly compares adjacent items and swaps them if they are in the wrong order.","Think neighbouring pairs.","Compare neighbours and swap.","mc",["Compare adjacent items and swap","Split into halves and merge","Choose a pivot","Search the middle"],0],
+["How does merge sort work?","It repeatedly splits a list into smaller lists, then merges them back together in order.","Divide, then combine in order.","Split and merge.","mc",["Split and merge sorted lists","Swap adjacent values only","Check each item once","Reverse the list"],0],
+["What is one advantage of merge sort over bubble sort for large lists?","Merge sort is generally more efficient, with O(n log n) time compared with bubble sort's O(n²) average/worst case.","Compare their growth rates.","Log-linear versus quadratic.","text"],
+["What is a pass in bubble sort?","One complete traversal through the list comparing adjacent pairs.","A sweep through neighbouring pairs.","One trip through the list.","text"],
+["Sort [4, 2, 3] into ascending order.","[2, 3, 4]","Smallest to largest.","2 comes first, then 3, then 4.","text"],
+["In bubble sort ascending order, what happens when adjacent values are 8 and 5?","They are swapped so that 5 comes before 8.","The larger value moves right.","5 should be on the left.","text"],
+["Why does bubble sort often need fewer swaps on an already sorted list?","No adjacent items are out of order, so no swaps are needed.","Every pair is already in the correct order.","Nothing needs swapping.","text"],
+["What is the purpose of the merge step in merge sort?","To combine smaller sorted lists into one larger sorted list.","The parts are already sorted.","Combine in order.","text"],
+["What is the base case when recursively splitting a list for merge sort?","A list containing zero or one item is already sorted.","The smallest list needs no further splitting.","One item is already in order.","text"],
+["What does O(n²) suggest about an algorithm?","Its work grows roughly in proportion to the square of the input size.","Doubling n can make work about four times as large.","Square the input size.","text"],
+["What does O(n log n) describe?","A time complexity that grows approximately with n multiplied by log n.","It grows faster than linear but slower than quadratic for large n.","Merge sort is a common example.","text"],
+["Why is sorting useful before binary search?","It makes the data ordered, allowing binary search to discard half the remaining list.","Binary search needs order.","It enables the half-list decision.","text"],
+["Give one disadvantage of merge sort.","It generally requires additional memory to hold temporary lists during merging.","Think about copying into new lists.","It may use extra storage.","text"],
+["What is an in-place sort?","A sorting algorithm that uses little or no additional storage beyond the original data structure.","It sorts within the existing structure.","Minimal extra memory.","text"],
+["After one left-to-right bubble-sort pass on [5, 1, 4], what is the list?","[1, 4, 5]","Compare 5 and 1, then 5 and 4.","Largest value bubbles to the end.","text"],
+["Why is merge sort described as divide and conquer?","It divides the problem into smaller sub-problems, solves them, then combines their results.","It splits and recombines.","Divide, solve, combine.","text"],
+["Which algorithm is generally simpler to implement: bubble sort or merge sort?","Bubble sort.","It uses repeated adjacent comparisons and swaps.","The basic method is straightforward.","text"],
+["What is a stable sorting algorithm?","A sort that preserves the relative order of equal-key items.","Equal values keep their original order.","Think about tied values.","text"],
+["Compare bubble sort and merge sort.","Bubble sort repeatedly swaps adjacent values and is usually O(n²); merge sort splits and merges lists and is usually O(n log n), but uses extra memory.","State method and efficiency.","Describe how each works and compare complexity.","text"]
+]],
+["Programming fundamentals","💻","Data types, operators, input, output and variables","#ffb84d",[
+["What data type stores whole numbers?","Integer.","No fractional part is stored.","Whole-number type.","mc",["Integer","Real","String","Boolean"],0],
+["What data type stores text?","String.","A sequence of characters.","Text type.","mc",["String","Integer","Boolean","Real"],0],
+["What data type stores True or False?","Boolean.","It has two logical values.","True/False type.","mc",["Boolean","String","Real","Character"],0],
+["What is a constant?","A named value that should not change while the program runs.","Unlike a variable, its value remains fixed.","Fixed value.","text"],
+["What is the difference between = and == in many languages?","= assigns a value; == compares two values for equality.","One stores; one tests.","Assignment versus comparison.","text"],
+["What is the result of 17 MOD 5?","2","MOD gives the remainder after division.","5 goes into 17 three times, remainder 2.","text"],
+["What is the result of 17 DIV 5?","3","Integer division returns the whole-number quotient.","Ignore the remainder.","text"],
+["What is type casting?","Converting a value from one data type to another.","For example, converting text digits to an integer.","Change the data type.","text"],
+["Why might a program convert input to an integer?","Input is often received as text, but arithmetic requires a numeric type.","Text '5' is not automatically a number in every language.","Convert before calculating.","text"],
+["What is concatenation?","Joining strings together.","It combines text values.","Join strings.","text"],
+["What does a function return?","A value sent back to the code that called the function.","The return statement provides a result.","A function can give a result back.","text"],
+["What is a procedure?","A named block of code that performs a task and does not have to return a value.","It can be called when needed.","Reusable named code.","text"],
+["Give one benefit of using functions or procedures.","They reduce repetition and make code easier to test, maintain and understand.","Think reuse and organisation.","Avoid copying the same code repeatedly.","text"],
+["What is scope?","The part of a program in which an identifier, such as a variable, can be accessed.","Where a variable is available.","Where can the variable be used?","text"],
+["What is a local variable?","A variable declared inside a function or procedure and generally accessible only there.","Its scope is limited to that routine.","It belongs to a routine.","text"],
+["What is a global variable?","A variable accessible from multiple parts of a program, subject to the language's rules.","Its scope is broad.","Available across routines.","text"],
+["What is an array?","A data structure that stores multiple values under one name, accessed using an index.","A collection of elements.","One name, many indexed values.","text"],
+["What is the first index of a typical Python list?","0","Python uses zero-based indexing.","The first position is zero.","text"],
+["What is a syntax error?","An error caused by breaking the grammar or rules of a programming language.","The code is not written in valid form.","The language rules are broken.","text"],
+["What is a logic error?","The program runs but produces an incorrect result because the algorithm or reasoning is wrong.","The code executes but does the wrong thing.","It runs, but the answer is wrong.","text"]
+]],
+["Python coding practice","🐍","Write, read and debug short Python programs","#3987e8",[
+["What does print(\"Hello\") do in Python?","Displays Hello as output.","print outputs information.","It displays text.","mc",["Displays Hello","Reads keyboard input","Creates a loop","Defines a function"],0],
+["Which Python statement reads user input?","input()","It reads text entered by the user.","Use the built-in input function.","mc",["input()","print()","range()","len()"],0],
+["Write Python code to store the integer 12 in a variable called age.","age = 12","Use assignment with the variable name.","Variable, equals, value.","text"],
+["Write Python code to output the number 7.","print(7)","Use print with the value.","print then brackets.","text"],
+["What does len(\"computer\") return?","8","Count the characters.","There are eight letters.","text"],
+["Write a Python IF statement that prints \"Pass\" if mark is at least 50.","if mark >= 50:\\n    print(\"Pass\")","Use a comparison and an indented body.","Greater than or equal to 50.","text"],
+["What does range(5) generate in a FOR loop?","0, 1, 2, 3, 4","The stop value is excluded.","Starts at zero and stops before five.","text"],
+["Write a FOR loop to output numbers 1 to 5 in Python.","for n in range(1, 6):\\n    print(n)","The stop value in range is exclusive.","Use range(1, 6).","text"],
+["What does the % operator do in Python?","Returns the remainder after division (modulo).","For example, 17 % 5 is 2.","It is the modulo operator.","text"],
+["Write Python code to add 4 to variable score.","score = score + 4","Assign the updated value back to score.","Add four to the old score.","text"],
+["What is the output? print(3 * 4)","12","The * operator multiplies.","3 groups of 4.","text"],
+["Write a Python function called double that returns a number multiplied by 2.","def double(number):\\n    return number * 2","Define the function and return the calculation.","Use def, parameter and return.","text"],
+["What is the output? name = \"Ada\"; print(\"Hi \" + name)","Hi Ada","The + operator joins strings.","Join the greeting and name.","text"],
+["Why must Python code inside an IF or loop be indented?","Indentation defines the code block that belongs to the statement.","Python uses indentation to show structure.","It marks the block.","text"],
+["Write code to create a list called colours containing red, blue and green.","colours = [\"red\", \"blue\", \"green\"]","Use square brackets and comma-separated strings.","A list uses square brackets.","text"],
+["How do you access the first item in Python list items?","items[0]","Python list indexes start at zero.","First index is zero.","text"],
+["What does append() do to a Python list?","Adds an item to the end of the list.","It increases the list by one element.","Add to the end.","text"],
+["Write a WHILE loop that repeats while count is less than 3 and increases count by 1.","while count < 3:\\n    count = count + 1","Update the condition variable inside the loop.","Make sure count changes so the loop can stop.","text"],
+["What is wrong with: if x = 5:","It uses assignment (=) instead of equality comparison (==).","A condition should compare values.","Use a double equals sign.","text"],
+["Write Python code to calculate the average of a and b and store it in average.","average = (a + b) / 2","Add both values, then divide by two.","Use brackets around the sum.","text"]
+]],
+["Testing & debugging","🧪","Syntax, logic, runtime errors and test data","#e87948",[
+["What is a syntax error?","Code that breaks the rules/grammar of the programming language.","The program may fail to run or compile.","Invalid language structure.","mc",["Breaking language rules","Incorrect algorithm result","Computer overheating","Wrong user input"],0],
+["What is a runtime error?","An error that occurs while a program is executing.","It happens during execution.","The program starts, then encounters a problem.","mc",["An error during execution","A spelling mistake in a comment","A correct output","A design diagram"],0],
+["What is a logic error?","The program executes but gives an incorrect result.","The instructions are valid but the reasoning is wrong.","Runs, wrong answer.","mc",["Program runs but result is wrong","Program cannot be parsed","Power is disconnected","Input is always invalid"],0],
+["What is normal test data?","Typical, valid data that should be accepted by the program.","It represents expected everyday input.","Ordinary valid values.","text"],
+["What is boundary test data?","Values at the edges of an accepted range, such as the minimum and maximum.","Test the limits.","Try the edge values.","text"],
+["What is erroneous test data?","Invalid data that should be rejected by the program.","It should not meet the input rules.","Test a value that should fail.","text"],
+["What is extreme test data?","Valid data at or near the limits of the accepted range.","It is valid but pushes the limits.","Very low or high valid values.","text"],
+["A mark must be 0 to 100 inclusive. Give two boundary values.","0 and 100","The endpoints are included.","Minimum and maximum.","text"],
+["For a mark 0–100, give one erroneous test value.","Any value below 0 or above 100, such as -1 or 101.","Choose outside the allowed range.","Just outside the limits.","text"],
+["What is debugging?","Finding and correcting errors in a program.","It is the process of locating faults.","Find and fix bugs.","text"],
+["What is a breakpoint used for?","To pause program execution at a chosen line so values and program state can be inspected.","It helps examine the program while debugging.","Pause at a line.","text"],
+["What is a dry run?","Manually following an algorithm using sample data and recording each step.","You act as the computer.","Work through the instructions by hand.","text"],
+["Why should test data include normal, boundary and erroneous values?","To check typical behaviour, edge cases and whether invalid inputs are handled correctly.","Different test types reveal different faults.","Test the middle, edges and invalid cases.","text"],
+["What is a test plan?","A document/table listing test inputs, expected outcomes and often actual results.","It organises testing.","Inputs and expected results.","text"],
+["What is regression testing?","Retesting a program after changes to check that existing features still work.","A fix may accidentally break something else.","Check old features after updates.","text"],
+["What is a logic trace?","A record of how variables and instructions change during an algorithm's execution.","Similar to a trace table.","Follow values line by line.","text"],
+["Why is testing unable to prove a program is completely error-free?","Only selected inputs and paths are tested; untested cases may still contain errors.","Testing can reveal faults but cannot cover every possibility.","There may be untested inputs or paths.","text"],
+["What is validation?","Checking whether input is sensible and follows rules, such as a range or format.","It checks data is acceptable.","Does it follow the rules?","text"],
+["What is verification?","Checking that data has been entered or transferred accurately, for example by double entry.","It checks it matches the source.","Was it copied accurately?","text"],
+["A program accepts ages 0–120. Suggest normal, boundary and erroneous test data.","Normal: 35; boundary: 0 and 120; erroneous: -1 or 121.","Give an ordinary value, both endpoints and an outside value.","Include valid typical, edge and invalid values.","text"]
+]],
+["Boolean logic & operators","🔐","AND, OR, NOT, comparisons and truth tables","#a06be8",[
+["When is A AND B true?","Only when both A and B are true.","Both conditions must be true.","Both, not just one.","mc",["Both are true","At least one is true","Both are false","A is false"],0],
+["When is A OR B true?","When at least one of A or B is true.","It is false only when both are false.","One or both.","mc",["At least one is true","Only both true","Only A false","Always false"],0],
+["What does NOT do in Boolean logic?","It reverses a Boolean value: True becomes False and False becomes True.","It negates a condition.","It flips the value.","mc",["Reverses a Boolean value","Joins two values","Adds numbers","Repeats a condition"],0],
+["Evaluate True AND False.","False","AND needs both to be true.","One false makes AND false.","text"],
+["Evaluate True OR False.","True","OR needs at least one true.","One true is enough.","text"],
+["Evaluate NOT False.","True","NOT reverses the value.","Flip False.","text"],
+["What is the output of (5 > 2) AND (3 == 3)?","True","Both comparisons are true.","True AND True.","text"],
+["What is the output of (5 < 2) OR (4 != 4)?","False","Both comparisons are false.","False OR False.","text"],
+["What does != mean in many programming languages?","Not equal to.","It tests inequality.","The opposite of equals.","text"],
+["What does >= mean?","Greater than or equal to.","It includes equality.","At least.","text"],
+["How many rows are in a truth table for two Boolean inputs?","4","There are 2² possible combinations.","Two inputs, each has two values.","text"],
+["How many rows are in a truth table for three Boolean inputs?","8","There are 2³ possible combinations.","Two to the power of three.","text"],
+["Give the four input combinations for A and B.","False False; False True; True False; True True.","List every possible pairing.","Four combinations in total.","text"],
+["What is a Boolean expression?","An expression that evaluates to True or False.","It produces a logical value.","A true/false result.","text"],
+["If loggedIn is True and hasPaid is False, what is loggedIn AND hasPaid?","False","AND requires both conditions.","One condition is false.","text"],
+["If raining is False and windy is True, what is raining OR windy?","True","OR requires at least one true.","Windy is true.","text"],
+["Why are Boolean operators useful in selection?","They combine or reverse conditions to control which branch of an algorithm runs.","They create more precise decisions.","They control IF conditions.","text"],
+["Write a condition that is true when age is at least 16 and hasID is True.","age >= 16 AND hasID == True","Both conditions must hold.","Use AND between the two tests.","text"],
+["What is the result of NOT (True OR False)?","False","Evaluate the brackets first, then NOT.","True OR False is True; invert it.","text"],
+["Explain the difference between OR and XOR.","OR is true if one or both inputs are true; XOR is true only when exactly one input is true.","XOR excludes the both-true case.","Exactly one for XOR.","text"]
+]],
+["Data structures","🗂️","Arrays, lists, records, stacks and queues","#18b7a0",[
+["What is an array?","A collection of elements of the same data type, accessed by index.","It stores multiple values under one name.","Indexed collection.","mc",["Indexed collection of elements","A single Boolean","A sorting method","A network protocol"],0],
+["What is a record?","A collection of related fields, possibly of different data types, describing one entity.","For example, one pupil's name and age.","Related fields for one item.","mc",["Related fields about one entity","A list of identical values","A loop","A file extension"],0],
+["What is a stack?","A last-in, first-out (LIFO) data structure.","The newest item is removed first.","Last in, first out.","mc",["Last in, first out","First in, first out","Random access only","Sorted by value"],0],
+["What is a queue?","A first-in, first-out (FIFO) data structure.","The oldest item is removed first.","First in, first out.","mc",["First in, first out","Last in, first out","Largest first","Smallest first"],0],
+["What does PUSH do to a stack?","Adds an item to the top of the stack.","It inserts an item.","Add to the top.","text"],
+["What does POP do to a stack?","Removes and returns the item at the top of the stack.","It removes the most recently added item.","Take the top item away.","text"],
+["What does ENQUEUE do to a queue?","Adds an item to the back/rear of the queue.","It joins the line at the back.","Add to the rear.","text"],
+["What does DEQUEUE do to a queue?","Removes the item at the front of the queue.","The oldest item leaves first.","Remove from the front.","text"],
+["A stack receives A, then B, then C. Which item is popped first?","C","Stacks are LIFO.","The last item added is first out.","text"],
+["A queue receives A, then B, then C. Which item is dequeued first?","A","Queues are FIFO.","The first item added leaves first.","text"],
+["What is a pointer in a data structure?","A value that stores the location or reference of another item or node.","It identifies where something is stored.","It points to a location.","text"],
+["What is a linked list?","A collection of nodes where each node stores data and a link/reference to the next node.","Nodes are connected using links.","Data plus a pointer to the next node.","text"],
+["Give one advantage of a linked list over an array.","Items can be inserted or removed without shifting all later elements, depending on the position and implementation.","Think about inserting between nodes.","No need to shift a whole block.","text"],
+["Give one advantage of an array over a linked list.","Direct access by index is efficient and elements are stored in a simple contiguous structure in typical implementations.","Think direct indexing.","Access an element by its index.","text"],
+["What is a two-dimensional array?","An array arranged in rows and columns, accessed using two indexes.","It is like a table or grid.","Rows and columns.","text"],
+["How might a 2D array store a seating plan?","Each row and column represents a seat position, with each element storing that seat's status or occupant.","Map positions to two indexes.","Row index and column index.","text"],
+["What is an algorithm's data structure?","A way of organising and storing data so it can be accessed and modified efficiently.","Different structures suit different tasks.","How data is organised.","text"],
+["Why is a queue suitable for printer jobs?","Print jobs can be processed in the order they arrive, using FIFO.","The earliest job should normally print first.","First submitted, first printed.","text"],
+["Why is a stack suitable for an undo feature?","The most recent action is undone first, matching LIFO behaviour.","Undo the latest action first.","Last action, first undone.","text"],
+["Explain one difference between a stack and a queue.","A stack uses LIFO, removing the newest item first; a queue uses FIFO, removing the oldest item first.","Compare removal order.","Newest first versus oldest first.","text"]
+]],
+["SQL & database query practice","🛢️","SELECT, FROM, WHERE, ORDER BY and aggregate functions","#e79b35",[
+["Which SQL command retrieves data from a table?","SELECT.","SELECT is used to query data.","It selects fields or rows.","mc",["SELECT","INSERT","DELETE","UPDATE"],0],
+["Which SQL keyword specifies the table to read from?","FROM.","FROM names the source table.","SELECT fields FROM table.","mc",["FROM","WHERE","SET","VALUES"],0],
+["Which clause filters records using a condition?","WHERE.","WHERE restricts which rows are returned.","It applies a condition to rows.","mc",["WHERE","ORDER BY","GROUP BY","FROM"],0],
+["Write a query to show every column from Students.","SELECT * FROM Students;","The asterisk means all columns.","SELECT star FROM table.","text"],
+["Write a query to show only Name and Age from Students.","SELECT Name, Age FROM Students;","List the fields after SELECT.","Two field names separated by a comma.","text"],
+["Write a query to show students whose Age is over 15.","SELECT * FROM Students WHERE Age > 15;","Add a WHERE condition.","Filter Age greater than 15.","text"],
+["What does ORDER BY Age ASC do?","Sorts the results by Age in ascending order.","ASC means smallest to largest.","Ascending order.","text"],
+["What does ORDER BY Price DESC do?","Sorts the results by Price in descending order.","DESC means largest to smallest.","Descending order.","text"],
+["Write a query to find products costing less than 10.","SELECT * FROM Products WHERE Price < 10;","Use a WHERE comparison.","Price less than 10.","text"],
+["What does COUNT(*) return?","The number of rows in the result or group.","It counts records.","Count all rows.","text"],
+["What does AVG(Score) calculate?","The average value of the Score field.","AVG means mean.","Add values and divide by count.","text"],
+["What does MAX(Price) return?","The highest value in the Price field.","MAX finds the largest value.","Maximum.","text"],
+["Write a query to show the names of pupils in class 11A.","SELECT Name FROM Students WHERE Class = '11A';","Text values are usually in quotes.","Select Name, filter Class.","text"],
+["What is the purpose of a primary key?","It uniquely identifies each record in a table.","No two records should share the same primary-key value.","Unique record identifier.","text"],
+["What is a foreign key?","A field that references a primary key in another table, creating a relationship.","It links related tables.","A reference to another table's key.","text"],
+["What is the difference between DELETE and UPDATE?","DELETE removes selected records; UPDATE changes values in existing records.","One removes rows; one edits them.","Remove versus modify.","text"],
+["Write an SQL query to change the Price to 5 for the product with ProductID 3.","UPDATE Products SET Price = 5 WHERE ProductID = 3;","UPDATE table SET field value, then filter the row.","Set Price, identify record using ID.","text"],
+["Why should an UPDATE query usually include a WHERE clause?","Without WHERE, every record in the table may be updated.","Think what happens if no rows are filtered.","Avoid changing every row by accident.","text"],
+["What does INSERT INTO do?","Adds a new record to a table.","It inserts a row.","Add a record.","text"],
+["Write a query to show all orders newest first using OrderDate.","SELECT * FROM Orders ORDER BY OrderDate DESC;","Newest dates come first with descending order.","Sort date descending.","text"]
+]],
+["Networks & protocols (Paper 2 context)","🌐","Network concepts and internet fundamentals","#3c9fe6",[
+["What is a computer network?","Two or more devices connected so they can communicate and share data or resources.","Devices are linked together.","Connected devices.","mc",["Connected devices sharing data/resources","A single offline computer","A programming language","A database table"],0],
+["What is bandwidth?","The amount of data that can be transmitted per unit of time.","It is a data-transfer capacity measure.","How much data per second.","mc",["Data transfer capacity","Physical cable length","Signal colour","Number of users only"],0],
+["What is latency?","The delay between sending data and receiving a response.","It measures delay.","How long data takes to respond.","mc",["Delay","Storage size","Screen resolution","Encryption key length"],0],
+["What is packet switching?","Data is split into packets that can travel across networks and be reassembled at the destination.","Messages are divided into packets.","Split, send, reassemble.","text"],
+["What is an IP address used for?","It identifies a device/interface on an IP network so data can be routed to it.","It is a network address.","Identifies a network endpoint.","text"],
+["What does DNS do?","It translates human-readable domain names into IP addresses.","It helps browsers locate servers.","Name to IP address.","text"],
+["What is the purpose of a router?","It forwards data packets between networks using IP addresses and routing information.","It connects networks.","Direct packets between networks.","text"],
+["What is the purpose of a switch on a LAN?","It forwards frames to the appropriate device on the local network, using MAC addresses.","It connects devices within a LAN.","Local network forwarding.","text"],
+["What does HTTP stand for?","Hypertext Transfer Protocol.","It is used for transferring web resources.","Web transfer protocol.","text"],
+["What does HTTPS add to HTTP?","Encryption and authentication using TLS, helping protect data in transit and verify the server.","The secure version protects communication.","Think encrypted web traffic.","text"],
+["What is the role of TCP?","It provides reliable, ordered delivery of data between applications, using acknowledgements and retransmission.","It helps ensure data arrives correctly and in order.","Reliable and ordered transport.","text"],
+["What is the role of UDP?","It sends datagrams without guaranteeing delivery or order, with lower overhead than TCP.","It is connectionless and does not retransmit by default.","Fast, no delivery guarantee.","text"],
+["What is a MAC address?","A hardware/interface address used to identify a network interface on a local network.","It is used at the link layer.","Local interface identifier.","text"],
+["What is the difference between a LAN and WAN?","A LAN covers a limited local area; a WAN connects networks over a large geographical area.","Compare coverage.","Local versus wide area.","text"],
+["Why are protocols needed?","They define agreed rules and formats so devices can communicate reliably.","Without shared rules, devices may interpret data differently.","Common communication rules.","text"],
+["What is encryption?","Transforming readable data into an encoded form so it cannot be understood without the appropriate key.","It protects confidentiality.","Turn plaintext into ciphertext.","text"],
+["What is the purpose of a firewall?","It monitors and filters network traffic according to security rules.","It can block unauthorised traffic.","A traffic filter.","text"],
+["What is a client-server network?","Clients request services or resources from central servers.","A server provides services to client devices.","Requests and responses.","text"],
+["What is peer-to-peer networking?","Devices communicate and share resources directly, with each device potentially acting as both client and server.","There is no requirement for one central server.","Peers share directly.","text"],
+["Why might a video call use UDP?","Low latency is important, and occasional lost packets may be preferable to delays caused by retransmission.","Timeliness can matter more than perfect delivery.","A late packet may be less useful than a lost one.","text"]
+]],
+["Cyber security & data protection","🛡️","Threats, vulnerabilities and protective measures","#d85c91",[
+["What is malware?","Malicious software designed to damage, disrupt, spy on or gain unauthorised access to systems.","A broad term for harmful software.","Software intended to cause harm.","mc",["Malicious software","A backup method","A network cable","A database key"],0],
+["What is phishing?","A social-engineering attack that tricks people into revealing information or clicking harmful links, often through fake messages.","It impersonates a trusted source.","A deceptive message.","mc",["Deceptive attempt to steal information","Encrypting a hard drive","Compressing files","Testing a password"],0],
+["What is a brute-force attack?","Repeatedly trying possible passwords or keys until the correct one is found.","It tries many combinations.","Repeated guesses.","mc",["Trying many possible passwords","Sending fake emails only","Deleting browser history","Updating software"],0],
+["What is social engineering?","Manipulating people into revealing information or performing actions that compromise security.","It targets human behaviour.","Tricking people rather than exploiting code only.","text"],
+["What is a vulnerability?","A weakness in a system that could be exploited by a threat.","It is a security weakness.","A weakness an attacker could use.","text"],
+["What is a patch?","A software update that fixes bugs or security vulnerabilities.","It repairs or improves software.","A fix/update.","text"],
+["Why are software updates important for security?","They can fix known vulnerabilities that attackers might otherwise exploit.","Old versions may contain known weaknesses.","Install fixes for weaknesses.","text"],
+["What is two-factor authentication?","Using two different types of evidence to verify identity, such as a password and a one-time code.","Two separate factors are required.","Something you know plus another factor.","text"],
+["What is the principle of least privilege?","Users should receive only the permissions needed to perform their tasks.","Limit access rights.","Only the access needed.","text"],
+["What is a denial-of-service attack?","An attack that overwhelms a service or network so legitimate users cannot access it.","It aims to make a service unavailable.","Overload a service.","text"],
+["What is a DDoS attack?","A distributed denial-of-service attack that uses many devices or sources to overwhelm a target.","Distributed means multiple sources.","Many sources overload one target.","text"],
+["What is a data breach?","An incident where confidential or protected data is accessed, disclosed or taken without authorisation.","Information is exposed without permission.","Unauthorised data exposure.","text"],
+["Give one way to reduce the risk of phishing.","Check sender addresses and links, avoid unexpected attachments, and verify unusual requests through a trusted channel.","Do not rely only on the display name.","Verify before clicking or sharing.","text"],
+["Why should passwords be strong and unique?","They are harder to guess and a breach on one service is less likely to compromise other accounts.","Do not reuse one password everywhere.","Length and uniqueness help.","text"],
+["What is a backup?","A separate copy of data that can be restored if the original is lost, damaged or corrupted.","It supports recovery.","A spare copy.","text"],
+["Why should backups be tested?","To confirm that data can actually be restored when needed.","A backup that cannot be restored is not useful.","Check recovery works.","text"],
+["What is access control?","Methods that determine which users can access particular systems, files or actions.","It limits permissions.","Who can do what.","text"],
+["What is a digital certificate used for?","It helps verify the identity of a website or organisation and supports secure connections.","Certificates bind identities to public keys.","Verify a server's identity.","text"],
+["What is the difference between authentication and authorisation?","Authentication verifies who a user is; authorisation determines what that user is allowed to do.","Identity versus permissions.","Who are you? What can you access?","text"],
+["Explain why a company should use both technical controls and staff training.","Technical controls reduce system weaknesses, while training helps staff recognise social engineering and follow secure procedures.","Security includes technology and people.","Protect systems and educate users.","text"]
+]],
+["Data representation & file handling","📦","Binary, hexadecimal, file formats and compression","#7a78e8",[
+["How many bits are in one byte?","8","A byte contains eight bits.","Eight binary digits.","mc",["8","4","16","32"],0],
+["What is binary?","A base-2 number system using only 0 and 1.","Each digit is a bit.","Two possible digits.","mc",["Base 2","Base 8","Base 10","Base 16"],0],
+["What is hexadecimal?","A base-16 number system using 0–9 and A–F.","It represents sixteen possible digit values.","Base sixteen.","mc",["Base 16","Base 2","Base 10","Base 60"],0],
+["Convert binary 00000101 to denary.","5","The 4 and 1 place values are set.","4 + 1.","text"],
+["Convert denary 10 to 8-bit binary.","00001010","8 + 2 are set.","Use the 8 and 2 columns.","text"],
+["What is the denary value of hexadecimal A?","10","A represents ten in hexadecimal.","A comes after 9.","text"],
+["Why is hexadecimal useful in computing?","It is a compact, readable way to represent binary values because each hex digit represents four bits.","Four binary digits map to one hex digit.","Shorter than long binary strings.","text"],
+["What is lossy compression?","Compression that permanently removes some data, reducing file size but potentially lowering quality.","Some information cannot be recovered.","Data is discarded.","text"],
+["What is lossless compression?","Compression that reduces file size while allowing the original data to be reconstructed exactly.","No information is lost.","Exact reconstruction.","text"],
+["Give one example of a file type that commonly uses lossy compression.","JPEG/JPG or MP3/MP4 (depending on the content/codec).","Think photographs or audio.","A common photo format is JPEG.","text"],
+["Give one example of a lossless image format.","PNG.","It preserves the image data exactly.","Three-letter format often used for graphics.","text"],
+["What is metadata?","Data that describes other data, such as a file's size, date created or author.","Information about a file or resource.","Data about data.","text"],
+["What is a file extension?","The suffix in a filename that often indicates the file type or format.","It appears after the final dot.","For example .txt.","text"],
+["What is the purpose of a file path?","It identifies the location of a file or folder in a file system.","It describes where the file is stored.","A route to the file.","text"],
+["What is the difference between RAM and secondary storage?","RAM is volatile working memory; secondary storage is non-volatile and keeps data when power is off.","Temporary working memory versus long-term storage.","Volatile versus non-volatile.","text"],
+["What does volatile mean for memory?","Its contents are lost when power is switched off.","It does not retain data without power.","Power off, contents lost.","text"],
+["What is a file format?","A defined way of encoding and organising information in a file.","It determines how data is stored and interpreted.","The structure of a file.","text"],
+["Why might a compressed file be quicker to transfer?","It contains fewer bytes, so less data needs to be sent over the network.","Smaller file size means less transmission.","Less data to send.","text"],
+["What is the difference between data and information?","Data is raw facts; information is data processed or organised to make it meaningful.","Processing gives context.","Raw facts versus meaningful output.","text"],
+["A file is 8 MB before compression and 2 MB afterwards. What is the compression ratio (original:compressed)?","4:1","8 divided by 2 equals 4.","Compare original size with compressed size.","text"]
+]],
+["Algorithms in context","🚦","Flowcharts, efficiency, validation and problem solving","#22b8b0",[
+["What shape represents a decision in a flowchart?","Diamond.","A decision branches based on a condition.","The diamond shape.","mc",["Diamond","Rectangle","Oval","Parallelogram"],0],
+["What shape represents a process in a flowchart?","Rectangle.","It represents an instruction or operation.","The box shape.","mc",["Rectangle","Diamond","Oval","Arrow"],0],
+["What shape represents input or output in a flowchart?","Parallelogram.","It represents data entering or leaving.","Slanted-sided shape.","mc",["Parallelogram","Diamond","Rectangle","Circle"],0],
+["What does a flowline show?","The direction and sequence of control flow between flowchart symbols.","Arrows connect steps.","An arrow showing what happens next.","text"],
+["What is an algorithm's efficiency?","How effectively it uses resources such as time and memory as input size increases.","It considers resource use.","Time and memory costs.","text"],
+["What is computational complexity?","A way of describing how an algorithm's resource requirements grow with input size.","Often expressed using Big O notation.","How work grows as input grows.","text"],
+["What does O(1) mean?","Constant time: the number of operations does not grow with input size.","The work stays roughly constant.","Independent of n.","text"],
+["What does O(n) mean?","Linear time: work grows roughly in proportion to the input size.","Twice the input means about twice the work.","Proportional to n.","text"],
+["What is a pre-condition?","A condition that must be true before an operation or algorithm is carried out.","It must hold beforehand.","Before the process.","text"],
+["What is a post-condition?","A condition that should be true after an operation or algorithm has completed.","Check the result at the end.","After the process.","text"],
+["What is defensive programming?","Writing code to anticipate and handle unexpected or invalid situations safely.","It makes programs more robust.","Plan for bad or unexpected input.","text"],
+["What is a range check?","A validation check that ensures a value falls between specified minimum and maximum limits.","For example, age must be within a set range.","Minimum and maximum.","text"],
+["What is a presence check?","A validation check that ensures a required field has not been left empty.","It checks something has been entered.","Not blank.","text"],
+["What is a length check?","A validation check that ensures data contains an allowed number of characters.","For example, a password must be at least a certain length.","Count characters.","text"],
+["What is a format check?","A validation check that ensures data follows a required pattern, such as an email format.","It checks structure.","Does it match the expected pattern?","text"],
+["Why is a flowchart useful?","It visually represents an algorithm and makes the sequence and decisions easier to understand.","It shows logic visually.","A diagram of the steps.","text"],
+["What is a parameter?","A named input supplied to a function or procedure when it is called.","It allows a routine to work with different values.","An input to a function.","text"],
+["What is recursion?","A technique where a function calls itself to solve smaller versions of a problem.","It needs a base case to stop.","A function calls itself.","text"],
+["Why does recursive code need a base case?","It provides a stopping condition so the function does not keep calling itself indefinitely.","Without it, recursion may not stop.","The condition that ends recursion.","text"],
+["Give one reason to choose a more efficient algorithm.","It can reduce execution time or memory use, especially for large inputs.","Consider scaling to bigger data.","Use fewer resources.","text"]
+]],
+["Mixed exam challenge","🏅","Longer explanations and mixed Paper 2 exam-style practice","#f18b43",[
+["Explain why binary search is more efficient than linear search for a large sorted list.","Binary search compares the middle item and discards half the remaining list each time, giving O(log n) time; linear search checks items one by one and is O(n).","Compare the method and complexity.","Mention halving and Big O.","text"],
+["A program calculates the average of 5 test scores. Describe the algorithm.","Set total to 0; input each of five scores and add to total; calculate total / 5; output the average.","Use an accumulator and a fixed loop.","Initialise, repeat input/add, divide, output.","text"],
+["Explain why a programmer should use meaningful variable names.","They make code easier to read, understand, debug and maintain.","Think about another programmer reading it.","Names communicate purpose.","text"],
+["Describe how test data can be used to test a program that accepts ages 11–18 inclusive.","Use normal data such as 15; boundary data 11 and 18; erroneous data such as 10 and 19; compare actual results with expected results.","Cover valid, edge and invalid inputs.","Test inside, endpoints, outside.","text"],
+["A program has a loop that never ends. Identify the likely problem and one fix.","The loop condition never becomes false; update the variable used in the condition or correct the condition.","Inspect the loop's stopping condition.","The condition is not changing appropriately.","text"],
+["Explain one reason to split a large program into functions.","Functions make code modular, reusable and easier to test, debug and maintain.","Think about smaller independent sections.","Modularity and reuse.","text"],
+["A school stores pupil name, date of birth and tutor group. Suggest a suitable data structure and explain.","A record for each pupil, with fields for name, date of birth and tutor group; an array/list can store multiple pupil records.","One pupil has different field types.","Record per pupil, collection of records.","text"],
+["Explain how a queue could manage customers waiting for support.","New requests are enqueued at the rear and the oldest request is dequeued from the front, so requests are handled FIFO.","Use the queue operations.","First come, first served.","text"],
+["Describe the difference between validation and verification with an example of each.","Validation checks data is sensible/follows rules, e.g. age 0–120; verification checks it was copied accurately, e.g. double-entry.","One is acceptable, the other accurate copying.","Rules versus accurate transfer.","text"],
+["Explain why merge sort is suitable for large data sets.","It divides data into smaller lists and merges them in order; its O(n log n) time is generally more efficient than bubble sort's O(n²), although it uses extra memory.","Describe method and complexity.","Divide/merge and compare growth.","text"],
+["A user enters a mark. Write pseudocode to reject values outside 0–100, then output Accepted for valid values.","INPUT mark\\nIF mark >= 0 AND mark <= 100 THEN\\n    OUTPUT \"Accepted\"\\nELSE\\n    OUTPUT \"Invalid\"\\nENDIF","Use a range condition with AND.","Both lower and upper bounds must be true.","text"],
+["Explain why an algorithm should be tested with different data values.","Different values may follow different paths and reveal faults, including normal cases, boundary cases and invalid inputs.","One test cannot cover every possibility.","Test more than one path and type.","text"],
+["What is the difference between a parameter and an argument?","A parameter is the named variable in a function definition; an argument is the actual value supplied when calling it.","Definition versus call.","Placeholder versus supplied value.","text"],
+["Describe what happens when a Python function is called and returns a value.","Program execution enters the function, uses its arguments, runs its statements, then returns a value to the calling code and continues.","Trace the call and return.","Enter, execute, return.","text"],
+["Explain why a program might use a Boolean flag.","A Boolean flag records a state, such as whether a search item was found or a user is logged in, and can control selection.","It represents a yes/no state.","A True/False status variable.","text"],
+["Compare a stack and queue and give one real-world use for each.","A stack is LIFO, useful for undo operations; a queue is FIFO, useful for print jobs or customer waiting lists.","State behaviour and example.","Last-in-first-out and first-in-first-out.","text"],
+["A list contains 6, 2, 9, 1. Show the result after one left-to-right bubble-sort pass ascending.","[2, 6, 1, 9]","Compare adjacent pairs from left to right: 6/2, then 6/9, then 9/1.","Largest item bubbles to the end after one pass.","text"],
+["Explain how abstraction and decomposition could be used together when designing a game.","Decomposition splits the game into components such as movement, scoring and levels; abstraction models only relevant details for each component.","Use both skills and examples.","Split the game, then simplify each part.","text"],
+["Write an SQL query to show Name and Mark for records in Results where Mark is at least 70, highest mark first.","SELECT Name, Mark FROM Results WHERE Mark >= 70 ORDER BY Mark DESC;","Select fields, filter, then sort descending.","WHERE before ORDER BY.","text"],
+["A program is slow with 100,000 records. Give two approaches to improve it.","Choose a more efficient algorithm/data structure; avoid unnecessary repeated work; reduce redundant processing; use suitable searching/sorting methods.","Think algorithmic efficiency, not just faster hardware.","Improve complexity and remove repeated work.","text"]
+]]
+];
+
+const quizzes = raw.map((r,idx)=>({id:idx,name:r[0],emoji:r[1],desc:r[2],color:r[3],questions:r[4].map((q,i)=>({text:q[0],answer:q[1],hint:q[2],help:q[3],type:q[4],options:q[5],correct:q[6],id:i}))}));
+let activeQuiz=0,order=[],pos=0,score=0,answered=false,selected=null,typed="",review=[],skipped=[];
+const grid=document.getElementById('quizGrid');
+quizzes.forEach((q,i)=>{let c=document.createElement('div');c.className='quiz-card';c.style.setProperty('--accent',q.color);c.innerHTML=`<div class="emoji">${q.emoji}</div><h3>${i+1}. ${q.name}</h3><p>${q.desc}</p><div class="card-bottom"><span class="pill">20 questions</span><span>Start quiz →</span></div>`;c.onclick=()=>startQuiz(i);grid.appendChild(c)});
+function startAll(){activeQuiz=-1;order=quizzes.flatMap((q,qi)=>q.questions.map((x)=>({...x,quizName:q.name,quizIndex:qi})));begin()}
+function startQuiz(i){activeQuiz=i;order=quizzes[i].questions.map(x=>({...x,quizName:quizzes[i].name,quizIndex:i}));begin()}
+function begin(){pos=0;score=0;review=[];skipped=[];document.getElementById('homeView').style.display='none';document.getElementById('results').style.display='none';document.getElementById('quizView').style.display='block';render()}
+function current(){return order[pos]}
+function render(){answered=false;selected=null;typed='';let q=current();document.getElementById('quizName').textContent=activeQuiz===-1?'All 300 questions':quizzes[activeQuiz].name;document.getElementById('scoreLive').textContent=`Score: ${score}`;document.getElementById('qCount').textContent=`Question ${pos+1} of ${order.length}`;document.getElementById('qType').textContent=q.type==='mc'?'MULTIPLE CHOICE':'TYPE YOUR ANSWER';document.getElementById('questionText').textContent=q.text;document.getElementById('progress').style.width=(pos/order.length*100)+'%';document.getElementById('feedback').className='feedback';document.getElementById('feedback').innerHTML='';document.getElementById('helper').className='helper';document.getElementById('helper').innerHTML='';document.getElementById('checkBtn').style.display='inline-block';document.getElementById('nextBtn').style.display='none';let area=document.getElementById('answerArea');area.innerHTML='';if(q.type==='mc'){q.options.forEach((opt,i)=>{let b=document.createElement('button');b.className='option';b.textContent=String.fromCharCode(65+i)+'. '+opt;b.onclick=()=>{if(answered)return;selected=i;[...area.children].forEach(x=>x.classList.remove('selected'));b.classList.add('selected')};area.appendChild(b)})}else{let inp=document.createElement('textarea');inp.className='answer-input';inp.rows=3;inp.placeholder='Type your answer here…';inp.oninput=()=>typed=inp.value;area.appendChild(inp)}}
+function showHint(){let h=document.getElementById('helper');h.innerHTML='<strong>💡 Hint:</strong> '+current().hint;h.className='helper show'}
+function showHelp(){let h=document.getElementById('helper');h.innerHTML='<strong>📖 Help:</strong> '+current().help+'<br><br><strong>Remember:</strong> Try to use the key technical vocabulary in your answer.';h.className='helper show'}
+function norm(s){return (s||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()}
+function evaluate(q){if(q.type==='mc')return selected===q.correct;let a=norm(typed),correct=norm(q.answer);if(!a)return false;if(a===correct)return true;let aliases=correct.split(' ').filter(w=>w.length>3);let hits=aliases.filter(w=>a.includes(w)).length;return hits>=Math.max(1,Math.ceil(aliases.length*.62))}
+function checkAnswer(){if(answered)return;let q=current();if(q.type==='mc'&&selected===null){alert('Choose an option first.');return}if(q.type!=='mc'&&!typed.trim()){alert('Type an answer, or use “I don’t know”.');return}answered=true;let ok=evaluate(q);if(ok)score++;review.push({q,ok,given:q.type==='mc'?q.options[selected]:typed});document.getElementById('scoreLive').textContent=`Score: ${score}`;let f=document.getElementById('feedback');f.className='feedback show '+(ok?'right':'wrong');f.innerHTML=(ok?'✅ <strong>Correct!</strong>':'❌ <strong>Not quite.</strong>')+'<br><strong>Model answer:</strong> '+q.answer.replaceAll('\\n','<br>');if(q.type==='mc'){let area=document.getElementById('answerArea');[...area.children].forEach((b,i)=>{b.disabled=true;if(i===q.correct)b.classList.add('correct');if(i===selected&&i!==q.correct)b.classList.add('incorrect')})}else{document.querySelector('.answer-input').disabled=true}document.getElementById('checkBtn').style.display='none';document.getElementById('nextBtn').style.display='inline-block'}
+function dontKnow(){if(answered)return;let q=current();answered=true;review.push({q,ok:false,given:'I don’t know'});let f=document.getElementById('feedback');f.className='feedback show wrong';f.innerHTML='💭 <strong>That’s how you learn.</strong><br><strong>Model answer:</strong> '+q.answer.replaceAll('\\n','<br>');document.getElementById('checkBtn').style.display='none';document.getElementById('nextBtn').style.display='inline-block'}
+function skipQuestion(){if(answered)return;skipped.push(current());order.splice(pos,1);if(order.length===0){order.push(...skipped);skipped=[];pos=0;render();return}if(pos>=order.length)pos=0;render()}
+function nextQuestion(){if(pos<order.length-1){pos++;render()}else if(skipped.length){order.push(...skipped);skipped=[];pos=0;render()}else finish()}
+function finish(){document.getElementById('quizView').style.display='none';document.getElementById('results').style.display='block';let total=review.length;document.getElementById('resultTitle').textContent=activeQuiz===-1?'All-quizzes session complete!':'Quiz complete!';document.getElementById('finalScore').textContent=`${score}/${total}`;let pct=total?Math.round(score/total*100):0;document.getElementById('resultText').textContent=`You scored ${pct}%. ${pct>=80?'Excellent work — keep pushing for Grade 9!':pct>=60?'Good progress. Review the questions you missed.':'Keep practising. Use the hints and explanations, then try again.'}`;let rev=document.getElementById('review');rev.innerHTML='<h3>Question review</h3>'+review.map((r,i)=>`<div class="review-item"><span class="tag ${r.ok?'yes':'no'}">${r.ok?'CORRECT':'REVIEW'}</span><strong> ${i+1}. ${r.q.text}</strong><p class="small">Your answer: ${escapeHtml(r.given)}<br>Model answer: ${r.q.answer.replaceAll('\\n','<br>')}</p></div>`).join('')}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function retryQuiz(){if(activeQuiz===-1)startAll();else startQuiz(activeQuiz)}
+function goHome(){document.getElementById('quizView').style.display='none';document.getElementById('results').style.display='none';document.getElementById('homeView').style.display='block'}
+</script></body></html>
